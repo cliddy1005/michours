@@ -1,0 +1,45 @@
+# TEST FIXTURE ONLY. Marked verified so status logic can be tested.
+mic: XLON
+name: London Stock Exchange
+country_code: GB
+timezone: Europe/London
+source_url: https://example.test/xlon
+checked_at: 2027-01-01T00:00:00Z
+verified: true
+
+coverage:
+  - {start: 2027-01-01, end: 2027-12-31, source_url: "https://example.test/xlon", checked_at: 2027-01-01T00:00:00Z, verified: true}
+
+schedules:
+  - effective_from: 2027-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://example.test/xlon
+    checked_at: 2027-01-01T00:00:00Z
+    verified: true
+    sessions:
+      - {type: pre_open, name: Pre-trading, start: "05:05", end: "07:50"}
+      - {type: opening_auction, name: Opening auction call, start: "07:50", end: "08:00"}
+      - {type: continuous, name: Regular trading, start: "08:00", end: "16:30"}
+      - {type: closing_auction, name: Closing auction call, start: "16:30", end: "16:35"}
+      - {type: closing_price_crossing, name: Closing price crossing session, start: "16:35", end: "16:40"}
+      - {type: post_close, name: Post close, start: "16:40", end: "17:15"}
+
+special_days:
+  - {date: 2027-03-26, kind: holiday, name: Good Friday, source_url: "https://example.test/xlon", checked_at: 2027-01-01T00:00:00Z, verified: true}
+  - {date: 2027-03-29, kind: holiday, name: Easter Monday, source_url: "https://example.test/xlon", checked_at: 2027-01-01T00:00:00Z, verified: true}
+  # Deliberately unverified: this date must come back as "unknown".
+  - {date: 2027-08-30, kind: holiday, name: Summer Bank Holiday, source_url: "https://example.test/xlon", checked_at: 2027-01-01T00:00:00Z, verified: false}
+  - date: 2027-12-24
+    kind: early_close
+    name: Christmas Holiday half day
+    source_url: https://example.test/xlon
+    checked_at: 2027-01-01T00:00:00Z
+    verified: true
+    sessions: &half
+      - {type: pre_open, name: Pre-trading, start: "05:05", end: "07:50"}
+      - {type: opening_auction, name: Opening auction call, start: "07:50", end: "08:00"}
+      - {type: continuous, name: Regular trading, start: "08:00", end: "12:30"}
+      - {type: closing_auction, name: Closing auction call, start: "12:30", end: "12:35"}
+      - {type: closing_price_crossing, name: Closing price crossing session, start: "12:35", end: "12:40"}
+      - {type: post_close, name: Post close, start: "12:40", end: "13:15"}
+  - {date: 2027-12-31, kind: early_close, name: New Year's Holiday half day, source_url: "https://example.test/xlon", checked_at: 2027-01-01T00:00:00Z, verified: true, sessions: *half}

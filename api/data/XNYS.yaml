@@ -1,0 +1,62 @@
+# New York Stock Exchange: cash equities.
+# The NYSE page now lists holidays for 2027-2029 only, so 2026 has no coverage.
+
+mic: XNYS
+name: New York Stock Exchange
+country_code: US
+timezone: America/New_York
+source_url: https://www.nyse.com/markets/hours-calendars
+checked_at: 2026-12-30T18:08:14Z
+verified: false
+
+coverage:
+  - start: 2027-01-01
+    end: 2027-12-31
+    source_url: https://www.nyse.com/markets/hours-calendars
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+
+schedules:
+  - effective_from: 2027-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://www.nyse.com/markets/hours-calendars
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+    note: >-
+      NYSE tab. Core Open Auction at 9:30 and Closing Auction at 4:00 p.m. are single
+      events inside the core session; 3:50-4:00 p.m. is the Closing Imbalance Period.
+    sessions:
+      - {type: pre_open, name: Pre-Opening Session, start: "06:30", end: "09:30", note: "Tape A: orders queued until the Opening Auction. Tapes B & C: queued until 7:00 a.m."}
+      - {type: early_trading, name: Early Trading Session, start: "07:00", end: "09:30", note: Tapes B and C only.}
+      - {type: continuous, name: Core Trading Session, start: "09:30", end: "16:00"}
+
+special_days:
+  - &closed
+    date: 2027-01-01
+    kind: holiday
+    name: New Year's Day
+    source_url: https://www.nyse.com/markets/hours-calendars
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+  - {<<: *closed, date: 2027-01-18, name: "Martin Luther King, Jr. Day"}
+  - {<<: *closed, date: 2027-02-15, name: Washington's Birthday}
+  - {<<: *closed, date: 2027-03-26, name: Good Friday}
+  - {<<: *closed, date: 2027-05-31, name: Memorial Day}
+  - {<<: *closed, date: 2027-06-18, name: Juneteenth National Independence Day (observed)}
+  - {<<: *closed, date: 2027-07-05, name: Independence Day (observed)}
+  - {<<: *closed, date: 2027-09-06, name: Labor Day}
+  - {<<: *closed, date: 2027-11-25, name: Thanksgiving Day}
+  - date: 2027-11-26
+    kind: early_close
+    name: Day after Thanksgiving (early close)
+    source_url: https://www.nyse.com/markets/hours-calendars
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+    note: >-
+      Page: "Each market will close early at 1:00 p.m. ... on Friday, November 26, 2027".
+      The page does not state different pre-opening or early-session times for this day.
+    sessions:
+      - {type: pre_open, name: Pre-Opening Session, start: "06:30", end: "09:30", note: "Tape A: orders queued until the Opening Auction. Tapes B & C: queued until 7:00 a.m."}
+      - {type: early_trading, name: Early Trading Session, start: "07:00", end: "09:30", note: Tapes B and C only.}
+      - {type: continuous, name: Core Trading Session, start: "09:30", end: "13:00"}
+  - {<<: *closed, date: 2027-12-24, name: Christmas Day (observed)}

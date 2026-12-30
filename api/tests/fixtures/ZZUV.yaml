@@ -1,0 +1,19 @@
+# TEST FIXTURE ONLY. A wholly unverified exchange: every lookup must be "unknown"
+# unless include_unverified=true.
+mic: ZZUV
+name: Unverified Test Exchange
+country_code: GB
+timezone: Europe/London
+source_url: https://example.test/zzuv
+checked_at: 2027-01-01T00:00:00Z
+
+coverage:
+  - {start: 2027-01-01, end: 2027-12-31, source_url: "https://example.test/zzuv", checked_at: 2027-01-01T00:00:00Z}
+
+schedules:
+  - effective_from: 2027-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://example.test/zzuv
+    checked_at: 2027-01-01T00:00:00Z
+    sessions:
+      - {type: continuous, name: Trading, start: "09:00", end: "17:00"}

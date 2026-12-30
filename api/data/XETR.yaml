@@ -1,0 +1,105 @@
+# Deutsche Börse Xetra: cash equities, "Continuous trading with auctions".
+# Session times are for DAX, TecDAX, MDAX and SDAX instruments (auction schedule).
+# 30 Dec 2026 and 30 Dec 2027 are left out of coverage: see notes below.
+
+mic: XETR
+name: Deutsche Börse Xetra
+country_code: DE
+timezone: Europe/Berlin
+source_url: https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours
+checked_at: 2026-12-30T18:08:17Z
+verified: false
+
+coverage:
+  - &cov2026
+    start: 2026-01-01
+    end: 2026-12-29
+    source_url: https://www.cashmarket.deutsche-boerse.com/resource/blob/4481276/1b643791fcb4d60bdd7f25efad3f4626/data/deutsche-boerse-trading-calendar-2026.pdf
+    checked_at: 2026-12-30T18:09:04Z
+    verified: false
+    note: >-
+      30 Dec 2026 excluded: the final-session circular gives phase start times but not when
+      continuous trading resumes after the opening and intraday auctions.
+  - {<<: *cov2026, start: 2026-12-31, end: 2026-12-31, note: Listed closure in the 2026 calendar.}
+  - &cov2027
+    start: 2027-01-01
+    end: 2027-12-29
+    source_url: https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/db983db1c0f7a3819ff84f8460793062/data/deutsche-boerse-trading-calendar-2027.pdf
+    checked_at: 2026-12-30T18:09:04Z
+    verified: false
+    note: >-
+      30 Dec 2027 excluded: Deutsche Börse says "Different trading hours may apply on 30 December
+      2027" and will publish a circular.
+  - {<<: *cov2027, start: 2027-12-31, end: 2027-12-31, note: Listed closure in the 2027 calendar.}
+
+schedules:
+  - &regular
+    effective_from: 2026-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://www.cashmarket.deutsche-boerse.com/resource/blob/4758656/53415ecf604c18ecf5486d49efcde431/data/Auction%20schedule-deutscheboerse-xetra.pdf
+    checked_at: 2026-12-30T18:09:42Z
+    verified: false
+    note: >-
+      Auction schedule (DAX/TecDAX/MDAX/SDAX row); auctions have a random end and times are the
+      earliest end. Extended Xetra Retail Service hours from the trading calendar page: 8:00-8:55
+      and from 17:30 (depending on the closing auction and Trade-at-Close) to 22:00. Regular-day
+      pre-trading start time is not stated on these pages, so no pre_open session is included.
+    sessions:
+      - {type: retail_early, name: Extended Xetra Retail Service (early), start: "08:00", end: "08:55"}
+      - {type: opening_auction, name: Opening auction, start: "08:55", end: "09:00"}
+      - {type: continuous, name: Continuous trading, start: "09:00", end: "13:00"}
+      - {type: intraday_auction, name: Intraday auction, start: "13:00", end: "13:02"}
+      - {type: continuous, name: Continuous trading, start: "13:02", end: "17:30"}
+      - {type: closing_auction, name: Closing auction, start: "17:30", end: "17:35"}
+      - {type: trade_at_close, name: Trade-at-Close, start: "17:35", end: "17:40", note: "DAX, MDAX and SDAX only."}
+      - {type: retail_late, name: Extended Xetra Retail Service (late), start: "17:30", end: "22:00", note: Starts after the closing auction and Trade-at-Close.}
+
+special_days:
+  - &closed2026
+    date: 2026-01-01
+    kind: holiday
+    name: New Year's Day
+    source_url: https://www.cashmarket.deutsche-boerse.com/resource/blob/4481276/1b643791fcb4d60bdd7f25efad3f4626/data/deutsche-boerse-trading-calendar-2026.pdf
+    checked_at: 2026-12-30T18:09:04Z
+    verified: false
+  - {<<: *closed2026, date: 2026-04-03, name: Good Friday}
+  - {<<: *closed2026, date: 2026-04-06, name: Easter Monday}
+  - {<<: *closed2026, date: 2026-05-01, name: Labour Day}
+  - {<<: *closed2026, date: 2026-12-24, name: Christmas Eve}
+  - {<<: *closed2026, date: 2026-12-25, name: Christmas Day}
+  - {<<: *closed2026, date: 2026-12-31, name: New Year's Eve}
+
+  - &closed2027
+    date: 2027-01-01
+    kind: holiday
+    name: New Year's Day
+    source_url: https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/db983db1c0f7a3819ff84f8460793062/data/deutsche-boerse-trading-calendar-2027.pdf
+    checked_at: 2026-12-30T18:09:04Z
+    verified: false
+  - {<<: *closed2027, date: 2027-03-26, name: Good Friday}
+  - {<<: *closed2027, date: 2027-03-29, name: Easter Monday}
+  - {<<: *closed2027, date: 2027-12-24, name: Christmas Eve}
+  - {<<: *closed2027, date: 2027-12-31, name: New Year's Eve}
+
+  # German public holidays on which Xetra trades, but late retail trading ends at 20:00.
+  - &retail_short
+    date: 2027-05-06
+    kind: modified_hours
+    name: Ascension Day (late retail trading ends 20:00)
+    source_url: https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours
+    checked_at: 2026-12-30T18:08:17Z
+    verified: false
+    note: >-
+      Page: "late trading in the Extended Xetra Retail Service on Deutsche Börse Xetra end at
+      20:00 CEST" on these days. Main Xetra trading is not stated to change.
+    sessions:
+      - {type: retail_early, name: Extended Xetra Retail Service (early), start: "08:00", end: "08:55"}
+      - {type: opening_auction, name: Opening auction, start: "08:55", end: "09:00"}
+      - {type: continuous, name: Continuous trading, start: "09:00", end: "13:00"}
+      - {type: intraday_auction, name: Intraday auction, start: "13:00", end: "13:02"}
+      - {type: continuous, name: Continuous trading, start: "13:02", end: "17:30"}
+      - {type: closing_auction, name: Closing auction, start: "17:30", end: "17:35"}
+      - {type: trade_at_close, name: Trade-at-Close, start: "17:35", end: "17:40", note: "DAX, MDAX and SDAX only."}
+      - {type: retail_late, name: Extended Xetra Retail Service (late), start: "17:30", end: "20:00", note: Starts after the closing auction and Trade-at-Close.}
+  - {<<: *retail_short, date: 2027-05-17, name: Whit Monday (late retail trading ends 20:00)}
+  - {<<: *retail_short, date: 2027-05-27, name: Corpus Christi (late retail trading ends 20:00)}

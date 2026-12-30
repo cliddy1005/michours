@@ -1,0 +1,74 @@
+# London Stock Exchange: cash equities, SETS order book (trading cycle "SETS-L1").
+# Every record is verified: false until a person checks it against the source.
+
+mic: XLON
+name: London Stock Exchange
+country_code: GB
+timezone: Europe/London
+source_url: https://www.londonstockexchange.com/equities-trading/business-days
+checked_at: 2026-12-30T18:08:14Z
+verified: false
+
+coverage:
+  # The LSE bank-holiday table now starts at 24 Dec 2026; earlier 2026 dates are no longer published.
+  - start: 2026-12-24
+    end: 2027-12-31
+    source_url: https://www.londonstockexchange.com/equities-trading/business-days
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+    note: Holiday table on the page lists dates from 24 Dec 2026 to 1 Jan 2029.
+
+schedules:
+  - effective_from: 2026-12-24
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx
+    checked_at: 2026-12-30T17:23:59Z
+    verified: false
+    note: >-
+      Sheet "Trading Cycles", cycle SETS-L1, Standard Day columns. Auction ends are subject to
+      30-second random periods and extensions; times are the scheduled ones.
+    sessions:
+      - {type: pre_open, name: Pre-trading, start: "05:05", end: "07:50"}
+      - {type: opening_auction, name: Opening auction call, start: "07:50", end: "08:00"}
+      - {type: continuous, name: Regular trading, start: "08:00", end: "16:30"}
+      - {type: closing_auction, name: Closing auction call, start: "16:30", end: "16:35"}
+      - {type: closing_price_crossing, name: Closing price crossing session, start: "16:35", end: "16:40", note: Only occurs if there is a closing auction.}
+      - {type: post_close, name: Post close, start: "16:40", end: "17:15"}
+
+special_days:
+  - &half_day
+    date: 2026-12-24
+    kind: early_close
+    name: Christmas Holiday half day
+    source_url: https://www.londonstockexchange.com/equities-trading/business-days
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+    note: >-
+      Page: "Markets closing process commences from 12:30 London time." Session times from the
+      business parameters XLSX, SETS-L1 Early Close Day columns.
+    sessions:
+      - {type: pre_open, name: Pre-trading, start: "05:05", end: "07:50"}
+      - {type: opening_auction, name: Opening auction call, start: "07:50", end: "08:00"}
+      - {type: continuous, name: Regular trading, start: "08:00", end: "12:30"}
+      - {type: closing_auction, name: Closing auction call, start: "12:30", end: "12:35"}
+      - {type: closing_price_crossing, name: Closing price crossing session, start: "12:35", end: "12:40", note: Only occurs if there is a closing auction.}
+      - {type: post_close, name: Post close, start: "12:40", end: "13:15"}
+  - &closed
+    date: 2026-12-25
+    kind: holiday
+    name: Christmas Day
+    source_url: https://www.londonstockexchange.com/equities-trading/business-days
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+  - {<<: *closed, date: 2026-12-28, name: Boxing Day (substitute)}
+  - {<<: *half_day, date: 2026-12-31, name: New Year's Holiday half day}
+  - {<<: *closed, date: 2027-01-01, name: New Year's Day}
+  - {<<: *closed, date: 2027-03-26, name: Good Friday}
+  - {<<: *closed, date: 2027-03-29, name: Easter Monday}
+  - {<<: *closed, date: 2027-05-03, name: Early May Bank Holiday}
+  - {<<: *closed, date: 2027-05-31, name: Spring Bank Holiday}
+  - {<<: *closed, date: 2027-08-30, name: Summer Bank Holiday}
+  - {<<: *half_day, date: 2027-12-24, name: Christmas Holiday half day}
+  - {<<: *closed, date: 2027-12-27, name: Christmas Day (substitute)}
+  - {<<: *closed, date: 2027-12-28, name: Boxing Day (substitute)}
+  - {<<: *half_day, date: 2027-12-31, name: New Year's Holiday half day}

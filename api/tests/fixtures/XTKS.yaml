@@ -1,0 +1,27 @@
+# TEST FIXTURE ONLY. Marked verified so status logic can be tested.
+mic: XTKS
+name: Tokyo Stock Exchange
+country_code: JP
+timezone: Asia/Tokyo
+source_url: https://example.test/xtks
+checked_at: 2027-01-01T00:00:00Z
+verified: true
+
+coverage:
+  - {start: 2027-01-01, end: 2027-12-31, source_url: "https://example.test/xtks", checked_at: 2027-01-01T00:00:00Z, verified: true}
+
+schedules:
+  - effective_from: 2027-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://example.test/xtks
+    checked_at: 2027-01-01T00:00:00Z
+    verified: true
+    sessions:
+      - {type: pre_open, name: Order acceptance (morning), start: "08:00", end: "09:00"}
+      - {type: continuous, name: Morning session, start: "09:00", end: "11:30"}
+      - {type: lunch_break, name: Lunch break, start: "11:30", end: "12:30"}
+      - {type: pre_open, name: Order acceptance (afternoon), start: "12:05", end: "12:30"}
+      - {type: continuous, name: Afternoon session, start: "12:30", end: "15:30"}
+
+special_days:
+  - {date: 2027-01-11, kind: holiday, name: Coming of Age Day, source_url: "https://example.test/xtks", checked_at: 2027-01-01T00:00:00Z, verified: true}

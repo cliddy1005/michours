@@ -1,0 +1,17 @@
+# Nasdaq Stock Market: cash equities.
+# No dates or session times yet. nasdaq.com and nasdaqtrader.com refused automated access
+# on 2026-12-30, and nothing is filled from memory. With no coverage or schedule, every
+# status, hours and holidays lookup returns "unknown".
+
+mic: XNAS
+name: Nasdaq Stock Market
+country_code: US
+timezone: America/New_York
+source_url: https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
+checked_at: 2026-12-30T18:10:31Z
+verified: false
+note: Page could not be read (HTTP/2 refused, nasdaqtrader.com calendar URL redirects to a 404).
+
+coverage: []
+schedules: []
+special_days: []

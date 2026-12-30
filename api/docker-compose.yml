@@ -1,0 +1,32 @@
+name: michours-api
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: michours
+      POSTGRES_PASSWORD: michours
+      POSTGRES_DB: michours
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U michours -d michours"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://michours:michours@db:5432/michours
+    ports:
+      - "${API_PORT:-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

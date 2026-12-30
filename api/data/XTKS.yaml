@@ -1,0 +1,84 @@
+# Tokyo Stock Exchange: domestic stocks.
+# Holidays as published, including those JPX lists on weekends.
+
+mic: XTKS
+name: Tokyo Stock Exchange
+country_code: JP
+timezone: Asia/Tokyo
+source_url: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html
+checked_at: 2026-12-30T18:08:14Z
+verified: false
+
+coverage:
+  - start: 2026-01-01
+    end: 2027-12-31
+    source_url: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+    note: Market Holidays page (updated Feb. 06, 2026) lists 2026 and 2027.
+
+schedules:
+  - effective_from: 2026-01-01
+    weekdays: [1, 2, 3, 4, 5]
+    source_url: https://www.jpx.co.jp/english/equities/trading/domestic/01.html
+    checked_at: 2026-12-30T17:24:25Z
+    verified: false
+    note: >-
+      Trading Hours page (updated Nov. 04, 2024): morning 9:00-11:30, afternoon 12:30-15:30;
+      orders accepted from 8:00 and 12:05. The page does not mention a closing auction, so none
+      is recorded.
+    sessions:
+      - {type: pre_open, name: Order acceptance (morning), start: "08:00", end: "09:00"}
+      - {type: continuous, name: Morning session, start: "09:00", end: "11:30"}
+      - {type: lunch_break, name: Lunch break, start: "11:30", end: "12:30"}
+      - {type: pre_open, name: Order acceptance (afternoon), start: "12:05", end: "12:30"}
+      - {type: continuous, name: Afternoon session, start: "12:30", end: "15:30"}
+
+special_days:
+  - &closed
+    date: 2026-01-01
+    kind: holiday
+    name: New Year's Day
+    source_url: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html
+    checked_at: 2026-12-30T18:08:14Z
+    verified: false
+  - {<<: *closed, date: 2026-01-02, name: Market Holiday}
+  - {<<: *closed, date: 2026-01-03, name: Market Holiday}
+  - {<<: *closed, date: 2026-01-12, name: Coming of Age Day}
+  - {<<: *closed, date: 2026-02-11, name: National Foundation Day}
+  - {<<: *closed, date: 2026-02-23, name: Emperor's Birthday}
+  - {<<: *closed, date: 2026-03-20, name: Vernal Equinox}
+  - {<<: *closed, date: 2026-04-29, name: Showa Day}
+  - {<<: *closed, date: 2026-05-03, name: Constitution Memorial Day}
+  - {<<: *closed, date: 2026-05-04, name: Greenery Day}
+  - {<<: *closed, date: 2026-05-05, name: Children's Day}
+  - {<<: *closed, date: 2026-05-06, name: Constitution Memorial Day (May 3) observed}
+  - {<<: *closed, date: 2026-07-20, name: Marine Day}
+  - {<<: *closed, date: 2026-08-11, name: Mountain Day}
+  - {<<: *closed, date: 2026-09-21, name: Respect for the Aged Day}
+  - {<<: *closed, date: 2026-09-22, name: "Holiday (Act on National Holidays, Rule 3, Paragraph 3)"}
+  - {<<: *closed, date: 2026-09-23, name: Autumnal Equinox}
+  - {<<: *closed, date: 2026-10-12, name: Sports Day}
+  - {<<: *closed, date: 2026-11-03, name: Culture Day}
+  - {<<: *closed, date: 2026-11-23, name: Labor Thanksgiving Day}
+  - {<<: *closed, date: 2026-12-31, name: Market Holiday}
+  - {<<: *closed, date: 2027-01-01, name: New Year's Day}
+  - {<<: *closed, date: 2027-01-02, name: Market Holiday}
+  - {<<: *closed, date: 2027-01-03, name: Market Holiday}
+  - {<<: *closed, date: 2027-01-11, name: Coming of Age Day}
+  - {<<: *closed, date: 2027-02-11, name: National Foundation Day}
+  - {<<: *closed, date: 2027-02-23, name: Emperor's Birthday}
+  - {<<: *closed, date: 2027-03-21, name: Vernal Equinox}
+  - {<<: *closed, date: 2027-03-22, name: Vernal Equinox (Mar. 21) observed}
+  - {<<: *closed, date: 2027-04-29, name: Showa Day}
+  - {<<: *closed, date: 2027-05-03, name: Constitution Memorial Day}
+  - {<<: *closed, date: 2027-05-04, name: Greenery Day}
+  - {<<: *closed, date: 2027-05-05, name: Children's Day}
+  - {<<: *closed, date: 2027-07-19, name: Marine Day}
+  - {<<: *closed, date: 2027-08-11, name: Mountain Day}
+  - {<<: *closed, date: 2027-09-20, name: Respect for the Aged Day}
+  - {<<: *closed, date: 2027-09-23, name: Autumnal Equinox}
+  - {<<: *closed, date: 2027-10-11, name: Sports Day}
+  - {<<: *closed, date: 2027-11-03, name: Culture Day}
+  - {<<: *closed, date: 2027-11-23, name: Labor Thanksgiving Day}
+  - {<<: *closed, date: 2027-12-31, name: Market Holiday}
