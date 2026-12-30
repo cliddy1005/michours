@@ -1,0 +1,141 @@
+---
+import {
+  examples,
+  responseFor,
+  toMinutes,
+  toUtcHHMM,
+  EXAMPLE_DAY_LABEL,
+  EXAMPLE_DATE,
+  CHECKED_AT,
+} from '../data/examples';
+
+const DAY = 24 * 60;
+const ticks = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// Minimal JSON highlighter: escapes HTML, wraps keys, strings, numbers and literals.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const highlight = (obj: unknown) =>
+  esc(JSON.stringify(obj, null, 2)).replace(
+    /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\b\d+(?:\.\d+)?\b/g,
+    (m, str, colon, lit) => {
+      if (str) return colon ? `<span class="j-key">${str}</span>${colon}` : `<span class="j-str">${str}</span>`;
+      if (lit) return `<span class="j-lit">${m}</span>`;
+      return `<span class="j-num">${m}</span>`;
+    },
+  );
+
+const typeLabel: Record<string, string> = {
+  opening_auction: 'Auction',
+  closing_auction: 'Auction',
+  continuous: 'Trading',
+  break: 'Break',
+};
+---
+
+<div class="example">
+  <div class="example-bar">
+    <fieldset class="mic-picker">
+      <legend class="visually-hidden">Choose an exchange</legend>
+      {
+        examples.map((ex, i) => (
+          <label class="mic-option">
+            <input type="radio" name="mic" id={`mic-${ex.mic.toLowerCase()}`} value={ex.mic} checked={i === 0} />
+            <span class="mono">{ex.mic}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <p class="flag"><span class="flag-dot" aria-hidden="true"></span>Example data, not live</p>
+  </div>
+
+  {
+    examples.map((ex) => {
+      const res = responseFor(ex);
+      return (
+        <div class="panel" data-mic={ex.mic}>
+          <div class="panel-timeline">
+            <h3 class="panel-title">
+              <span class="mono">{ex.mic}</span> {ex.name}
+            </h3>
+            <p class="panel-meta">
+              {EXAMPLE_DAY_LABEL} · <span class="mono">{ex.timezone}</span> ({ex.offsetLabel}) · {ex.scope}
+            </p>
+
+            <div class="timeline" role="img" aria-label={`${ex.mic} sessions in local time: ${ex.sessions.map((s) => `${s.name} ${s.start} to ${s.end}`).join('; ')}.`}>
+              <div class="axis axis-local mono" aria-hidden="true">
+                {ticks.map((h) => (
+                  <span style={`left:${(h / 24) * 100}%`}>{pad(h)}</span>
+                ))}
+              </div>
+              <div class="track" aria-hidden="true">
+                {ticks.slice(1, -1).map((h) => (
+                  <span class="gridline" style={`left:${(h / 24) * 100}%`} />
+                ))}
+                {ex.sessions.map((s) => {
+                  const a = toMinutes(s.start);
+                  const b = toMinutes(s.end);
+                  return (
+                    <span
+                      class={`seg seg-${s.type}`}
+                      style={`left:${(a / DAY) * 100}%;width:${((b - a) / DAY) * 100}%`}
+                      title={`${s.name} ${s.start}–${s.end}`}
+                    />
+                  );
+                })}
+              </div>
+              <div class="axis axis-utc mono" aria-hidden="true">
+                {ticks.map((h) => {
+                  const utc = (((h * 60 - ex.utcOffsetMinutes) % DAY) + DAY) % DAY;
+                  return <span style={`left:${(h / 24) * 100}%`}>{pad(Math.floor(utc / 60))}</span>;
+                })}
+              </div>
+              <div class="axis-legend" aria-hidden="true">
+                <span>Local</span>
+                <span>UTC</span>
+              </div>
+            </div>
+
+            <table class="sessions">
+              <caption class="visually-hidden">{ex.mic} sessions on {EXAMPLE_DATE}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Session</th>
+                  <th scope="col">Local</th>
+                  <th scope="col">UTC</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ex.sessions.map((s) => (
+                  <tr class={s.type === 'break' ? 'is-break' : ''}>
+                    <th scope="row">
+                      <span class={`swatch seg-${s.type}`} aria-hidden="true" />
+                      {s.name}
+                      <span class="visually-hidden"> ({typeLabel[s.type]})</span>
+                    </th>
+                    <td class="mono">{s.start}–{s.end}</td>
+                    <td class="mono">
+                      {toUtcHHMM(s.start, ex.utcOffsetMinutes)}–{toUtcHHMM(s.end, ex.utcOffsetMinutes)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <p class="source-note">
+              Checked against <a href={ex.source.url} rel="noopener">{ex.source.label}</a> on{' '}
+              <span class="mono">{CHECKED_AT}</span>. Holidays, half days and auction extensions are not shown.
+            </p>
+          </div>
+
+          <div class="panel-json">
+            <div class="code-head mono">
+              <span class="method">GET</span> /v1/{ex.mic}/hours?date={EXAMPLE_DATE}
+            </div>
+            <pre class="code" tabindex="0" aria-label={`Example JSON response for ${ex.mic}`}><code set:html={highlight(res)} /></pre>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

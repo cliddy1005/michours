@@ -1,0 +1,242 @@
+---
+import '../styles/global.css';
+import Example from '../components/Example.astro';
+import { site, earlyAccessHref } from '../config';
+
+const ogImage = new URL('/og.png', site.url).href;
+
+const endpoints = [
+  {
+    path: '/v1/{mic}/status',
+    desc: 'Whether the market is open right now, which session it is in, and when the next change happens.',
+  },
+  {
+    path: '/v1/{mic}/hours',
+    desc: 'Sessions for a given date, including auctions and breaks, in UTC with local times alongside.',
+  },
+  {
+    path: '/v1/{mic}/holidays',
+    desc: 'Full closures and shortened days for a year, with the published reason where the exchange gives one.',
+  },
+  {
+    path: '/v1/{mic}/notices',
+    desc: 'Announcements from the exchange that change when it trades: schedule changes, outages and resumptions.',
+  },
+];
+
+const steps = [
+  {
+    name: 'Collect',
+    desc: 'Fetch hours, holiday calendars and notices from each exchange’s own published sources, on a schedule.',
+  },
+  {
+    name: 'Extract',
+    desc: 'Turn pages, PDFs and spreadsheets into structured sessions and dates, keyed by MIC.',
+  },
+  {
+    name: 'Validate',
+    desc: 'Check each change against the previous record and against sanity rules before it is accepted.',
+  },
+  {
+    name: 'Publish',
+    desc: 'Serve the result through the API, with the provenance attached to each record.',
+  },
+];
+
+const roadmap = [
+  { phase: '01', title: 'Hours and holidays', desc: 'Regular sessions, auctions, breaks, closures and half days.' },
+  { phase: '02', title: 'Outages and notices', desc: 'Unplanned halts, delayed opens and exchange announcements.' },
+  { phase: '03', title: 'Change tracking', desc: 'A history of what changed, when, and in which source, so you can diff schedules over time.' },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={site.url + '/'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={site.url + '/'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MICHours: exchange hours and holidays, by MIC" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark mono" href="/" aria-label="MICHours home">MIC<span>Hours</span></a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#example">Example</a></li>
+            <li><a href="#endpoints">Endpoints</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch colour theme" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="status mono">Coming soon</p>
+        <h1 id="hero-title">Exchange hours and holidays, by&nbsp;MIC.</h1>
+        <p class="lede">
+          MICHours will be an API that returns trading sessions, market holidays and exchange notices for
+          any venue, looked up by its ISO&nbsp;10383 market identifier code.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href={earlyAccessHref}>Get early access</a>
+          <span class="hero-hint">Opens an email to <span class="mono">{site.email}</span></span>
+        </div>
+        <pre class="hero-call mono" aria-label="Example request"><span class="method">GET</span> /v1/<span class="hl">XLON</span>/status</pre>
+      </section>
+
+      <section id="example" class="section wrap" aria-labelledby="example-title">
+        <header class="section-head">
+          <p class="eyebrow mono">01</p>
+          <h2 id="example-title">One weekday, three exchanges</h2>
+          <p>
+            Pick a MIC to see its regular sessions on a 24-hour local-time axis, with UTC underneath, beside the
+            response the <span class="mono">/hours</span> endpoint is planned to return.
+          </p>
+        </header>
+        <Example />
+      </section>
+
+      <section id="endpoints" class="section wrap" aria-labelledby="endpoints-title">
+        <header class="section-head">
+          <p class="eyebrow mono">02</p>
+          <h2 id="endpoints-title">Planned endpoints</h2>
+          <p>Read-only, JSON over HTTPS, keyed by MIC. Times will be ISO&nbsp;8601 in UTC, with the venue’s IANA time zone included.</p>
+        </header>
+        <dl class="endpoints">
+          {
+            endpoints.map((e) => (
+              <div class="endpoint">
+                <dt class="mono">
+                  <span class="method">GET</span> {e.path}
+                </dt>
+                <dd>{e.desc}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="note">Paths and fields are a draft and may change before launch.</p>
+      </section>
+
+      <section id="how" class="section wrap" aria-labelledby="how-title">
+        <header class="section-head">
+          <p class="eyebrow mono">03</p>
+          <h2 id="how-title">How it works</h2>
+          <p>A pipeline from the exchange’s own documents to a response you can trust and check.</p>
+        </header>
+        <ol class="steps">
+          {
+            steps.map((s, i) => (
+              <li>
+                <span class="step-n mono">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.name}</h3>
+                <p>{s.desc}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="provenance">
+          <p>
+            <strong>Every record will carry its provenance.</strong> Each session, holiday and notice will link to
+            the source it came from and the time that source was last checked, so you can verify an answer
+            without taking ours on trust.
+          </p>
+          <pre class="code code-small mono" tabindex="0" aria-label="Example provenance fields"><code><span class="j-key">"source"</span>: {'{'}
+  <span class="j-key">"url"</span>: <span class="j-str">"https://…"</span>,
+  <span class="j-key">"last_checked"</span>: <span class="j-str">"2026-12-30T00:00:00Z"</span>
+{'}'}</code></pre>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section wrap" aria-labelledby="roadmap-title">
+        <header class="section-head">
+          <p class="eyebrow mono">04</p>
+          <h2 id="roadmap-title">Roadmap</h2>
+          <p>Planned in this order. No dates yet.</p>
+        </header>
+        <ol class="roadmap">
+          {
+            roadmap.map((r) => (
+              <li>
+                <span class="phase mono">{r.phase}</span>
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>{r.desc}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="cta">
+          <p>Want to try it first, or tell us which venues you need?</p>
+          <a class="button" href={earlyAccessHref}>Get early access</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p class="mono">MICHours</p>
+        <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Not affiliated with any exchange.</p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      if (btn) {
+        const root = document.documentElement;
+        const current = () =>
+          root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const sync = () => {
+          const t = current();
+          btn.setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} theme`);
+        };
+        btn.hidden = false;
+        sync();
+        btn.addEventListener('click', () => {
+          const next = current() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
+          sync();
+        });
+      }
+    </script>
+  </body>
+</html>
