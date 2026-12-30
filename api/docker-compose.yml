@@ -24,6 +24,13 @@ services:
       DATABASE_URL: postgresql+psycopg://michours:michours@db:5432/michours
     ports:
       - "${API_PORT:-8001}:8000"
+    healthcheck:
+      # The slim image has no curl, so use Python to call /healthz.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s  # migrations and the data load run before uvicorn starts
     depends_on:
       db:
         condition: service_healthy

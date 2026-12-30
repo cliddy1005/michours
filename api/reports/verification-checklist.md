@@ -1,8 +1,8 @@
 # Verification checklist
 
-Generated 2026-12-30 18:25Z from `data/*.yaml`. Every item below is `verified: false`.
+Generated 2026-12-30 19:12Z from `data/*.yaml`. Every item below is `verified: false`.
 
-**97 items to verify.**
+**110 items to verify.**
 
 How to verify: open the source link, check the item, then set `verified: true` on that record in the YAML and run `python -m michours.loader data`. The loader writes a new version; the old one is kept. A day is only answered (not `unknown`) when the exchange, coverage, schedule and any special-day records it uses are all verified.
 
@@ -88,7 +88,7 @@ Source: <https://www.nasdaq.com/market-activity/stock-market-holiday-schedule>
 
 **Missing or not confirmed**
 
-- **All Nasdaq data.** nasdaq.com refused automated access and the nasdaqtrader.com calendar URL redirects to a 404. Needed: 2026 and 2027 market holidays, early closes, and pre-market / regular / after-hours session times, from https://www.nasdaq.com/market-activity/stock-market-holiday-schedule and https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq (or files you provide).
+- **All Nasdaq data.** https://www.nasdaqtrader.com/Trader.aspx?id=calendar returns a bot-check page (direct download) or an empty page (web fetch); nasdaq.com refuses the connection. Needed: 2026 market holidays and early closes, and pre-market / regular / after-hours session times. 2027 stays out unless a full official Nasdaq list is found. Save copies as described in sources/README.md.
 
 ## XNYS: New York Stock Exchange
 
@@ -96,7 +96,7 @@ Source: <https://www.nyse.com/markets/hours-calendars>
 
 - [ ] Exchange: New York Stock Exchange, time zone `America/New_York`, country US
 - [ ] Coverage 2027-01-01 to 2027-12-31: the holiday and early-close list for this range is complete
-- [ ] Regular schedule from 2027-01-01 (open-ended), ISO weekdays 1,2,3,4,5: Pre-Opening Session 06:30–09:30; Early Trading Session 07:00–09:30; Core Trading Session 09:30–16:00
+- [ ] Regular schedule from 2026-01-01 (open-ended), ISO weekdays 1,2,3,4,5: Pre-Opening Session 06:30–09:30; Early Trading Session 07:00–09:30; Core Trading Session 09:30–16:00
 - [ ] Fri 01 Jan 2027: holiday, New Year's Day
 - [ ] Mon 18 Jan 2027: holiday, Martin Luther King, Jr. Day
 - [ ] Mon 15 Feb 2027: holiday, Washington's Birthday
@@ -109,10 +109,27 @@ Source: <https://www.nyse.com/markets/hours-calendars>
 - [ ] Fri 26 Nov 2027: early close, Day after Thanksgiving (early close) (Pre-Opening Session 06:30–09:30; Early Trading Session 07:00–09:30; Core Trading Session 09:30–13:00)
 - [ ] Fri 24 Dec 2027: holiday, Christmas Day (observed)
 
+Source: <https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx>
+
+- [ ] Coverage 2026-01-01 to 2026-12-31: the holiday and early-close list for this range is complete
+- [ ] Thu 01 Jan 2026: holiday, New Year's Day
+- [ ] Mon 19 Jan 2026: holiday, Martin Luther King, Jr. Day
+- [ ] Mon 16 Feb 2026: holiday, Washington's Birthday
+- [ ] Fri 03 Apr 2026: holiday, Good Friday
+- [ ] Mon 25 May 2026: holiday, Memorial Day
+- [ ] Fri 19 Jun 2026: holiday, Juneteenth National Independence Day
+- [ ] Fri 03 Jul 2026: holiday, Independence Day (observed)
+- [ ] Mon 07 Sep 2026: holiday, Labor Day
+- [ ] Thu 26 Nov 2026: holiday, Thanksgiving Day
+- [ ] Fri 27 Nov 2026: early close, Day after Thanksgiving (early close) (Pre-Opening Session 06:30–09:30; Early Trading Session 07:00–09:30; Core Trading Session 09:30–13:00)
+- [ ] Thu 24 Dec 2026: early close, Christmas Eve (early close) (Pre-Opening Session 06:30–09:30; Early Trading Session 07:00–09:30; Core Trading Session 09:30–13:00)
+- [ ] Fri 25 Dec 2026: holiday, Christmas Day
+
 **Missing or not confirmed**
 
-- **2026 holidays and early closes.** https://www.nyse.com/markets/hours-calendars now lists 2027-2029 only. 2026 is outside coverage until an official 2026 list is provided.
-- Assumption to confirm: on the 26 Nov 2027 early close only the core session changes (pre-opening and early trading unchanged). The page states only the 1:00 p.m. close.
+- 2026 dates were read from the ICE press release with a web fetch tool (a direct download returned HTTP 403). Check the 2026 items against the release itself.
+- Assumption to confirm: the 2026 press release lists every 2026 holiday and early close (it presents the calendar but does not say "complete").
+- Assumption to confirm: on early-close days (27 Nov 2026, 24 Dec 2026, 26 Nov 2027) only the core session changes; the sources state only the 1:00 p.m. close.
 
 ## XTKS: Tokyo Stock Exchange
 

@@ -1,5 +1,6 @@
 # New York Stock Exchange: cash equities.
-# The NYSE page now lists holidays for 2027-2029 only, so 2026 has no coverage.
+# 2026 dates: NYSE Group press release of 23 Dec 2025 (ICE investor relations site).
+# 2027 dates: nyse.com hours and calendars page (which now lists 2027-2029 only).
 
 mic: XNYS
 name: New York Stock Exchange
@@ -10,6 +11,15 @@ checked_at: 2026-12-30T18:08:14Z
 verified: false
 
 coverage:
+  - start: 2026-01-01
+    end: 2026-12-31
+    source_url: https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx
+    checked_at: 2026-12-30T19:12:00Z
+    verified: false
+    note: >-
+      "NYSE Group Announces 2026, 2027 and 2028 Holiday and Early Closings Calendar" (23 Dec 2025).
+      Read with a web fetch tool; a direct download returned HTTP 403. The release does not state in
+      so many words that the 2026 list is complete.
   - start: 2027-01-01
     end: 2027-12-31
     source_url: https://www.nyse.com/markets/hours-calendars
@@ -17,7 +27,7 @@ coverage:
     verified: false
 
 schedules:
-  - effective_from: 2027-01-01
+  - effective_from: 2026-01-01
     weekdays: [1, 2, 3, 4, 5]
     source_url: https://www.nyse.com/markets/hours-calendars
     checked_at: 2026-12-30T18:08:14Z
@@ -31,6 +41,43 @@ schedules:
       - {type: continuous, name: Core Trading Session, start: "09:30", end: "16:00"}
 
 special_days:
+  - &closed2026
+    date: 2026-01-01
+    kind: holiday
+    name: New Year's Day
+    source_url: https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx
+    checked_at: 2026-12-30T19:12:00Z
+    verified: false
+  - {<<: *closed2026, date: 2026-01-19, name: "Martin Luther King, Jr. Day"}
+  - {<<: *closed2026, date: 2026-02-16, name: Washington's Birthday}
+  - {<<: *closed2026, date: 2026-04-03, name: Good Friday}
+  - {<<: *closed2026, date: 2026-05-25, name: Memorial Day}
+  - {<<: *closed2026, date: 2026-06-19, name: Juneteenth National Independence Day}
+  - {<<: *closed2026, date: 2026-07-03, name: Independence Day (observed)}
+  - {<<: *closed2026, date: 2026-09-07, name: Labor Day}
+  - {<<: *closed2026, date: 2026-11-26, name: Thanksgiving Day}
+  - &early2026
+    date: 2026-11-27
+    kind: early_close
+    name: Day after Thanksgiving (early close)
+    source_url: https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx
+    checked_at: 2026-12-30T19:12:00Z
+    verified: false
+    note: >-
+      Release: "Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday,
+      November 27, 2026". It does not state different pre-opening or early-session times.
+    sessions:
+      - {type: pre_open, name: Pre-Opening Session, start: "06:30", end: "09:30", note: "Tape A: orders queued until the Opening Auction. Tapes B & C: queued until 7:00 a.m."}
+      - {type: early_trading, name: Early Trading Session, start: "07:00", end: "09:30", note: Tapes B and C only.}
+      - {type: continuous, name: Core Trading Session, start: "09:30", end: "13:00"}
+  - <<: *early2026
+    date: 2026-12-24
+    name: Christmas Eve (early close)
+    note: >-
+      Release: "Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Thursday,
+      December 24, 2026". It does not state different pre-opening or early-session times.
+  - {<<: *closed2026, date: 2026-12-25, name: Christmas Day}
+
   - &closed
     date: 2027-01-01
     kind: holiday

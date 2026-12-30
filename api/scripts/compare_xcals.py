@@ -163,14 +163,17 @@ def main() -> None:
     for path in sorted((ROOT / "data").glob("*.yaml")):
         mic, xname, compared, skipped, diffs, gaps = compare(path)
         total += len(diffs)
+        result = "**NOT COMPARED**: no dates in our coverage." if compared == 0 else f"**{len(diffs)} differences.**"
         out += [f"## {mic}", "",
                 f"exchange_calendars class: `{xname}`. Compared {compared} dates; "
-                f"{skipped} dates outside our coverage were not compared. **{len(diffs)} differences.**", ""]
+                f"{skipped} dates outside our coverage were not compared. {result}", ""]
         if xname != f"{mic}ExchangeCalendar":
             out += [f"Note: exchange_calendars has no separate {mic} calendar; it maps {mic} to `{xname}`.", ""]
         if gaps:
             out += ["Not compared (outside our coverage): "
                     + ", ".join(f"{a}" if a == b else f"{a} to {b}" for a, b in gaps) + ".", ""]
+        if compared == 0:
+            continue
         if not diffs:
             out += ["No differences.", ""]
             continue

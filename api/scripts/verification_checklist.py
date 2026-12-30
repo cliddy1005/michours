@@ -21,16 +21,18 @@ from michours.loader import parse_file  # noqa: E402
 # Things that could not be confirmed from an official source, or that rest on an assumption.
 MISSING = {
     "XNAS": [
-        "**All Nasdaq data.** nasdaq.com refused automated access and the nasdaqtrader.com calendar URL "
-        "redirects to a 404. Needed: 2026 and 2027 market holidays, early closes, and pre-market / "
-        "regular / after-hours session times, from https://www.nasdaq.com/market-activity/stock-market-holiday-schedule "
-        "and https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq (or files you provide).",
+        "**All Nasdaq data.** https://www.nasdaqtrader.com/Trader.aspx?id=calendar returns a bot-check page "
+        "(direct download) or an empty page (web fetch); nasdaq.com refuses the connection. Needed: 2026 market "
+        "holidays and early closes, and pre-market / regular / after-hours session times. 2027 stays out unless a "
+        "full official Nasdaq list is found. Save copies as described in sources/README.md.",
     ],
     "XNYS": [
-        "**2026 holidays and early closes.** https://www.nyse.com/markets/hours-calendars now lists 2027-2029 only. "
-        "2026 is outside coverage until an official 2026 list is provided.",
-        "Assumption to confirm: on the 26 Nov 2027 early close only the core session changes "
-        "(pre-opening and early trading unchanged). The page states only the 1:00 p.m. close.",
+        "2026 dates were read from the ICE press release with a web fetch tool (a direct download returned HTTP 403). "
+        "Check the 2026 items against the release itself.",
+        "Assumption to confirm: the 2026 press release lists every 2026 holiday and early close (it presents the "
+        "calendar but does not say \"complete\").",
+        "Assumption to confirm: on early-close days (27 Nov 2026, 24 Dec 2026, 26 Nov 2027) only the core session "
+        "changes; the sources state only the 1:00 p.m. close.",
     ],
     "XLON": [
         "**2026 holidays before 24 Dec 2026.** The LSE table now starts at 24 Dec 2026, so 1 Jan to 23 Dec 2026 is "

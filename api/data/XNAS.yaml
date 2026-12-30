@@ -8,9 +8,11 @@ name: Nasdaq Stock Market
 country_code: US
 timezone: America/New_York
 source_url: https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
-checked_at: 2026-12-30T18:10:31Z
+checked_at: 2026-12-30T19:08:34Z
 verified: false
-note: Page could not be read (HTTP/2 refused, nasdaqtrader.com calendar URL redirects to a 404).
+note: >-
+  Could not be read automatically. nasdaq.com refuses the connection (HTTP/2 stream error);
+  nasdaqtrader.com returns a 212-byte bot-check page with no content. See sources/README.md.
 
 coverage: []
 schedules: []

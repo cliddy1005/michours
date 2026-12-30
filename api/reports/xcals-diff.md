@@ -1,6 +1,6 @@
 # Differences: MICHours data vs exchange_calendars
 
-Generated 2026-12-30 18:24Z with exchange_calendars 4.13.4. Range 2026-01-01 to 2027-12-31.
+Generated 2026-12-30 19:12Z with exchange_calendars 4.13.4. Range 2026-01-01 to 2027-12-31.
 
 Nothing here has been resolved. For each difference, check the exchange's own source and correct the YAML if ours is wrong.
 
@@ -26,19 +26,15 @@ No differences.
 
 ## XNAS
 
-exchange_calendars class: `XNYSExchangeCalendar`. Compared 0 dates; 730 dates outside our coverage were not compared. **0 differences.**
+exchange_calendars class: `XNYSExchangeCalendar`. Compared 0 dates; 730 dates outside our coverage were not compared. **NOT COMPARED**: no dates in our coverage.
 
 Note: exchange_calendars has no separate XNAS calendar; it maps XNAS to `XNYSExchangeCalendar`.
 
 Not compared (outside our coverage): 2026-01-01 to 2027-12-31.
 
-No differences.
-
 ## XNYS
 
-exchange_calendars class: `XNYSExchangeCalendar`. Compared 365 dates; 365 dates outside our coverage were not compared. **0 differences.**
-
-Not compared (outside our coverage): 2026-01-01 to 2026-12-31.
+exchange_calendars class: `XNYSExchangeCalendar`. Compared 730 dates; 0 dates outside our coverage were not compared. **0 differences.**
 
 No differences.
 
